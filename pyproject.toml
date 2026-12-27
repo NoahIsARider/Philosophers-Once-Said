@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "philosopher-once-said"
+version = "0.2.0"
+description = "A multi-agent philosopher dialogue system: desktop app + headless experiment CLI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Noah Chou" }]
+dependencies = [
+  "openai>=1.40",
+  "python-dotenv>=1.0",
+  "customtkinter>=5.2.2",
+  "playwright>=1.40",
+  "beautifulsoup4>=4.12",
+  "PyYAML>=6.0",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+philo = "philo.cli:main"
+
+[tool.setuptools]
+packages = ["philo", "philo.agents", "philo.ui", "agents"]
+
+[tool.setuptools.package-data]
+philo = ["prompts/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

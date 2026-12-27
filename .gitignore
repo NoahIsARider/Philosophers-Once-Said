@@ -1,0 +1,23 @@
+# --- secrets ---
+.env
+*.pem
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- generated ---
+runs/
+*.jsonl
+
+# --- os ---
+.DS_Store
+Thumbs.db
